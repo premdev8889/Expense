@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expenses List</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet" />
+  <link href="assets/css/style.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="mobile-container">
+    <div class="mobile-header">
+      <div class="header-top">
+        <a class="menu-btn" href="index.html" aria-label="Back">
+          <i class="bi bi-arrow-left"></i>
+        </a>
+        <h1 class="header-title" id="pageTitle">Expenses</h1>
+        <button class="notification-btn" style="visibility:hidden">
+          <i class="bi bi-bell"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="recent-expenses" id="listContainer">
+      <h3 id="listHeading">Recent Expenses</h3>
+      <div class="expense-list" id="expenseList"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const data = [
+      { id: 'exp1', title: 'Flight Booking', date: 'Today, 2:30 PM', amount: 12500, status: 'pending', icon: '✈️' },
+      { id: 'exp2', title: 'Team Lunch', date: 'Yesterday, 1:15 PM', amount: 2800, status: 'approved', icon: '🍽️' },
+      { id: 'exp3', title: 'Cab Fare', date: '2 days ago, 6:45 PM', amount: 450, status: 'approved', icon: '🚗' },
+      { id: 'exp4', title: 'Hotel Stay', date: '3 days ago, 11:00 AM', amount: 8500, status: 'pending', icon: '🏨' },
+      { id: 'exp5', title: 'Printer Ink', date: 'Last week', amount: 1200, status: 'approved', icon: '🖨️' },
+      { id: 'exp6', title: 'Internet Bill', date: 'Last week', amount: 999, status: 'pending', icon: '🌐' }
+    ];
+
+    function getParam(name) {
+      const params = new URLSearchParams(window.location.search);
+      return params.get(name);
+    }
+
+    function renderList(status) {
+      const list = document.getElementById('expenseList');
+      list.innerHTML = '';
+      let items = data;
+      let title = 'All Expenses';
+      if (status === 'pending') { items = data.filter(d => d.status === 'pending'); title = 'Pending Expenses'; }
+      else if (status === 'approved') { items = data.filter(d => d.status === 'approved'); title = 'Approved Expenses'; }
+      else { title = 'All Expenses'; }
+      document.getElementById('pageTitle').textContent = title;
+      document.getElementById('listHeading').textContent = title;
+      items.forEach(item => {
+        const el = document.createElement('div');
+        el.className = 'expense-item';
+        el.innerHTML = `
+          <div class="expense-item-icon">${item.icon}</div>
+          <div class="expense-item-details">
+            <div class="expense-item-title">${item.title}</div>
+            <div class="expense-item-date">${item.date}</div>
+          </div>
+          <div class="expense-item-amount">\u20b9${item.amount.toLocaleString('en-IN')}</div>
+          <div class="expense-status ${item.status}">${item.status.charAt(0).toUpperCase() + item.status.slice(1)}</div>
+        `;
+        el.style.cursor = 'pointer';
+        el.addEventListener('click', () => {
+          window.location.href = 'expense-detail.html?id=' + encodeURIComponent(item.id);
+        });
+        list.appendChild(el);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const status = (getParam('status') || 'total').toLowerCase();
+      renderList(status);
+    });
+  </script>
+</body>
+</html>

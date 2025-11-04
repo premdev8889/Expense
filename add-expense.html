@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add Expense - HRMS Mobile</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link href="assets/css/style.css" rel="stylesheet" />
+    <style>
+      :root {
+      }
+      .form-section {
+        padding: 0 20px;
+        margin: -30px 0px 20px;
+      }
+      .form-card {
+        background: var(--white);
+        border-radius: var(--border-radius);
+        box-shadow: var(--card-shadow);
+        padding: 16px;
+        position: relative;
+      }
+      .form-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--gray-dark);
+        margin-bottom: 12px;
+      }
+      .form-group {
+        margin-bottom: 12px;
+      }
+      .form-group label {
+        font-weight: 600;
+        color: var(--gray-dark);
+        margin-bottom: 6px;
+        font-size: 14px;
+      }
+      .form-control {
+        border-radius: 5px;
+        border: 1px solid #e5e9f2;
+        padding: 10px 12px;
+        font-size: 14px;
+      }
+      .form-control:focus {
+        border-color: var(--primary-blue);
+        box-shadow: 0 0 0 4px rgba(74, 144, 226, 0.12);
+        outline: none;
+      }
+      .form-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 16px;
+      }
+      .selected-tags-container { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+      .tag-pill { background: var(--light-blue); color: var(--gray-dark); border:1px solid #e5e9f2; border-radius: 999px; padding: 6px 10px; font-size: 12px; box-shadow: var(--card-shadow); }
+      .checkbox-list .form-check { padding:6px 0; }
+      .add-new-entry { display:flex; gap:8px; margin-top:12px; }
+      .add-new-entry .btn { background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%); color:#fff; border:none; }
+      .submit-expense-btn {
+        background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+        color: #fff;
+        border: none;
+        border-radius: var(--border-radius-small);
+        padding: 12px 16px;
+        font-weight: 600;
+        box-shadow: var(--shadow-medium);
+        width: 100%;
+      }
+      .cancel-expense-btn {
+        background: #eef3f8;
+        color: var(--gray-dark);
+        border: none;
+        border-radius: var(--border-radius-small);
+        padding: 12px 16px;
+        font-weight: 600;
+        width: 100%;
+      }
+      .header-title {
+        text-align: center;
+      }
+      .header-top .menu-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      div#subcategoryList input{
+        margin-left: 0;
+        margin-right: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="mobile-container">
+      <div class="mobile-header">
+        <div class="header-top">
+          <a class="menu-btn" href="index.html" aria-label="Back">
+            <i class="bi bi-arrow-left"></i>
+          </a>
+          <h1 class="header-title">Add Expense</h1>
+          <button class="notification-btn" style="visibility: hidden">
+            <i class="bi bi-bell"></i>
+          </button>
+        </div>
+      </div>
+      <div class="form-section">
+        <div class="form-card">
+          <div class="form-title">Expense Details</div>
+          <form id="addExpenseForm">
+            <div class="form-group">
+              <label for="category">Category</label>
+              <select id="category" class="form-control" required>
+                <option value="">Select Category</option>
+                <option value="STATIONARY">STATIONARY</option>
+                <option value="COMPUTER VAINTAINANCE">COMPUTER VAINTAINANCE</option>
+                <option value="CAMERA ISNTALLATION">CAMERA ISNTALLATION</option>
+                <option value="INTERNET">INTERNET</option>
+                <option value="MORTGAGE EXP.">MORTGAGE EXP.</option>
+                <option value="ELECTRICITY">ELECTRICITY</option>
+                <option value="TW T">TW T</option>
+                <option value="TW EXECUTIVES">TW EXECUTIVES</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="subcategoryDisplay">Sub Category</label>
+              <input type="text" id="subcategoryDisplay" class="form-control" placeholder="Select or add sub categories" readonly onclick="openSubcategoryModal()" />
+              <div id="selectedSubcategories" class="selected-tags-container"></div>
+              <input type="hidden" id="subcategory" />
+            </div>
+            <div class="form-group">
+              <label for="amount">Amount (\u20b9)</label>
+              <input
+                type="number"
+                id="amount"
+                class="form-control"
+                min="1"
+                step="0.01"
+                placeholder="e.g., 2500"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="date">Date</label>
+              <input type="date" id="date" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="paymentMethod">Payment Method</label>
+              <select id="paymentMethod" class="form-control">
+                <option value="">Select Method</option>
+                <option value="UPI">UPI</option>
+                <option value="Cash">Cash</option>
+                <option value="Card">Card</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="description">Description</label>
+              <textarea
+                id="description"
+                class="form-control"
+                rows="3"
+                placeholder="Add notes..."
+              ></textarea>
+            </div>
+            <div class="form-group">
+              <label for="receipt">Upload Receipt</label>
+              <input
+                type="file"
+                id="receipt"
+                class="form-control"
+                accept="image/*,application/pdf"
+              />
+            </div>
+            <div class="form-actions">
+              <button
+                type="button"
+                class="cancel-expense-btn"
+                onclick="window.location.href='index.html'"
+              >
+                Cancel
+              </button>
+              <button type="submit" class="submit-expense-btn">Submit</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <!-- Sub Category Modal -->
+    <div class="modal fade" id="subcategoryModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Sub Category Select Karein</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div id="subcategoryList" class="checkbox-list">
+              <div class="form-check"><input class="form-check-input" type="checkbox" value="Pens" id="sc_Pens"><label class="form-check-label" for="sc_Pens">Pens</label></div>
+              <div class="form-check"><input class="form-check-input" type="checkbox" value="Paper" id="sc_Paper"><label class="form-check-label" for="sc_Paper">Paper</label></div>
+              <div class="form-check"><input class="form-check-input" type="checkbox" value="Printer Ink" id="sc_PrinterInk"><label class="form-check-label" for="sc_PrinterInk">Printer Ink</label></div>
+              <div class="form-check"><input class="form-check-input" type="checkbox" value="Cables" id="sc_Cables"><label class="form-check-label" for="sc_Cables">Cables</label></div>
+              <div class="form-check"><input class="form-check-input" type="checkbox" value="Router" id="sc_Router"><label class="form-check-label" for="sc_Router">Router</label></div>
+              <div class="form-check"><input class="form-check-input" type="checkbox" value="CCTV" id="sc_CCTV"><label class="form-check-label" for="sc_CCTV">CCTV</label></div>
+              <div class="form-check"><input class="form-check-input" type="checkbox" value="Fiber" id="sc_Fiber"><label class="form-check-label" for="sc_Fiber">Fiber</label></div>
+              <div class="form-check"><input class="form-check-input" type="checkbox" value="Team A" id="sc_TeamA"><label class="form-check-label" for="sc_TeamA">Team A</label></div>
+            </div>
+            <div class="add-new-entry">
+              <input type="text" id="newSubcategoryInput" class="form-control" placeholder="Naya sub category add karein">
+              <button class="btn btn-primary" type="button" id="addNewSubcategoryBtn">Add</button>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-primary" id="saveSubcategoryBtn">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      function openSubcategoryModal() {
+        const modalEl = document.getElementById('subcategoryModal');
+        const modal = new bootstrap.Modal(modalEl);
+        modal.show();
+      }
+
+      document.getElementById('addNewSubcategoryBtn').addEventListener('click', function() {
+        const input = document.getElementById('newSubcategoryInput');
+        const value = input.value.trim();
+        if (!value) return;
+        const list = document.getElementById('subcategoryList');
+        const exists = Array.from(list.querySelectorAll('input.form-check-input')).some(el => el.value.toLowerCase() === value.toLowerCase());
+        if (!exists) {
+          const id = 'sc_' + value.replace(/\W+/g, '_');
+          const wrapper = document.createElement('div');
+          wrapper.className = 'form-check';
+          wrapper.innerHTML = '<input class="form-check-input" type="checkbox" value="' + value + '" id="' + id + '" checked><label class="form-check-label" for="' + id + '">' + value + '</label>';
+          list.appendChild(wrapper);
+        }
+        input.value = '';
+      });
+
+      document.getElementById('saveSubcategoryBtn').addEventListener('click', function() {
+        const list = document.getElementById('subcategoryList');
+        const selected = Array.from(list.querySelectorAll('input.form-check-input:checked')).map(el => el.value);
+        const hidden = document.getElementById('subcategory');
+        hidden.value = selected.join(', ');
+        const display = document.getElementById('subcategoryDisplay');
+        display.value = selected.join(', ');
+        const container = document.getElementById('selectedSubcategories');
+        container.innerHTML = '';
+        selected.forEach(val => {
+          const span = document.createElement('span');
+          span.className = 'tag-pill';
+          span.textContent = val;
+          container.appendChild(span);
+        });
+        const modalEl = document.getElementById('subcategoryModal');
+        const modalInstance = bootstrap.Modal.getInstance(modalEl);
+        modalInstance.hide();
+      });
+      // Preselect category from query string if available
+      (function() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const cat = params.get('category');
+          if (cat) {
+            const select = document.getElementById('category');
+            if (select) {
+              const match = Array.from(select.options).find(o => o.value.toLowerCase() === cat.toLowerCase());
+              if (match) select.value = match.value;
+            }
+          }
+        } catch(e) {}
+      })();
+      document
+        .getElementById("addExpenseForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const category = document.getElementById("category").value.trim();
+          const amount = parseFloat(document.getElementById("amount").value);
+          const date = document.getElementById("date").value;
+          if (!category) {
+            alert("Category select karein.");
+            return;
+          }
+          if (!date) {
+            alert("Date select karein.");
+            return;
+          }
+          if (isNaN(amount) || amount <= 0) {
+            alert("Valid amount daliy\u00e9.");
+            return;
+          }
+          alert("Expense submitted!");
+          window.location.href = "index.html";
+        });
+    </script>
+  </body>
+</html>

@@ -46,21 +46,21 @@
         </div>
         <!-- Expense Summary Cards -->
         <div class="expense-summary">
-            <div class="expense-card total">
+            <div class="expense-card total" onclick="goToExpenses('total')">
                 <div class="expense-icon">💰</div>
                 <div class="expense-info">
                     <div class="expense-amount">₹45,250</div>
                     <div class="expense-label">Total Expenses</div>
                 </div>
             </div>
-            <div class="expense-card pending">
+            <div class="expense-card pending" onclick="goToExpenses('pending')">
                 <div class="expense-icon">⏳</div>
                 <div class="expense-info">
                     <div class="expense-amount">₹8,500</div>
                     <div class="expense-label">Pending</div>
                 </div>
             </div>
-            <div class="expense-card approved">
+            <div class="expense-card approved" onclick="goToExpenses('approved')">
                 <div class="expense-icon">✅</div>
                 <div class="expense-info">
                     <div class="expense-amount">₹36,750</div>
@@ -81,75 +81,35 @@
         <div class="expense-categories">
             <h3>Quick Categories</h3>
             <div class="category-grid">
-                <div class="category-item" onclick="animateClick(this)">
-                    <div class="category-icon">✈️</div>
-                    <div class="category-name">Travel</div>
+                <div class="category-item" onclick="animateClick(this); navigateToCategory('STATIONARY')">
+                    <div class="category-icon">🖊️</div>
+                    <div class="category-name">Stationary</div>
                 </div>
-                <div class="category-item" onclick="animateClick(this)">
-                    <div class="category-icon">🍽️</div>
-                    <div class="category-name">Food</div>
+                <div class="category-item" onclick="animateClick(this); navigateToCategory('COMPUTER VAINTAINANCE')">
+                    <div class="category-icon">🛠️</div>
+                    <div class="category-name">Computer Maintenance</div>
                 </div>
-                <div class="category-item" onclick="animateClick(this)">
-                    <div class="category-icon">🏥</div>
-                    <div class="category-name">Medical</div>
+                <div class="category-item" onclick="animateClick(this); navigateToCategory('CAMERA ISNTALLATION')">
+                    <div class="category-icon">📷</div>
+                    <div class="category-name">Camera Installation</div>
                 </div>
-                <div class="category-item" onclick="animateClick(this)">
-                    <div class="category-icon">🚗</div>
-                    <div class="category-name">Transport</div>
+                <div class="category-item" onclick="animateClick(this); navigateToCategory('INTERNET')">
+                    <div class="category-icon">🌐</div>
+                    <div class="category-name">Internet</div>
                 </div>
-                <div class="category-item" onclick="animateClick(this)">
-                    <div class="category-icon">🏨</div>
-                    <div class="category-name">Hotel</div>
+                <div class="category-item" onclick="animateClick(this); navigateToCategory('MORTGAGE EXP.')">
+                    <div class="category-icon">🧾</div>
+                    <div class="category-name">Mortgage Exp.</div>
                 </div>
-                <div class="category-item" onclick="animateClick(this)">
-                    <div class="category-icon">📱</div>
-                    <div class="category-name">Others</div>
+                <div class="category-item" onclick="animateClick(this); navigateToCategory('ELECTRICITY')">
+                    <div class="category-icon">⚡</div>
+                    <div class="category-name">Electricity</div>
                 </div>
+                
             </div>
         </div>
 
-        <!-- Recent Expenses -->
-        <div class="recent-expenses">
-            <h3>Recent Expenses</h3>
-            <div class="expense-list">
-                <div class="expense-item">
-                    <div class="expense-item-icon">✈️</div>
-                    <div class="expense-item-details">
-                        <div class="expense-item-title">Flight Booking</div>
-                        <div class="expense-item-date">Today, 2:30 PM</div>
-                    </div>
-                    <div class="expense-item-amount">₹12,500</div>
-                    <div class="expense-status pending">Pending</div>
-                </div>
-                <div class="expense-item">
-                    <div class="expense-item-icon">🍽️</div>
-                    <div class="expense-item-details">
-                        <div class="expense-item-title">Team Lunch</div>
-                        <div class="expense-item-date">Yesterday, 1:15 PM</div>
-                    </div>
-                    <div class="expense-item-amount">₹2,800</div>
-                    <div class="expense-status approved">Approved</div>
-                </div>
-                <div class="expense-item">
-                    <div class="expense-item-icon">🚗</div>
-                    <div class="expense-item-details">
-                        <div class="expense-item-title">Cab Fare</div>
-                        <div class="expense-item-date">2 days ago, 6:45 PM</div>
-                    </div>
-                    <div class="expense-item-amount">₹450</div>
-                    <div class="expense-status approved">Approved</div>
-                </div>
-                <div class="expense-item">
-                    <div class="expense-item-icon">🏨</div>
-                    <div class="expense-item-details">
-                        <div class="expense-item-title">Hotel Stay</div>
-                        <div class="expense-item-date">3 days ago, 11:00 AM</div>
-                    </div>
-                    <div class="expense-item-amount">₹8,500</div>
-                    <div class="expense-status pending">Pending</div>
-                </div>
-            </div>
-        </div>
+        
     </div>
 
     <!-- Bootstrap JS -->
@@ -172,9 +132,16 @@
             }, 500);
         }
 
+        function goToExpenses(status) {
+            window.location.href = 'expenses.html?status=' + encodeURIComponent(status);
+        }
+
+        function navigateToCategory(cat) {
+            window.location.href = 'add-expense.html?category=' + encodeURIComponent(cat);
+        }
+
         function openExpenseModal() {
-            // Add expense modal functionality here
-            alert('Add Expense Modal - Coming Soon!');
+            window.location.href = 'add-expense.html';
         }
 
         // Add some interactive animations
